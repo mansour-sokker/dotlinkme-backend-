@@ -1,0 +1,58 @@
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+
+  // الاسم
+  firstName  String?
+  secondName String?
+  lastName   String?
+
+  // معلومات أساسية
+  birthDate DateTime?
+  email     String   @unique
+  password  String
+  role      Role     @default(user)
+  createdAt DateTime @default(now())
+
+  // روابط وصور البروفايل
+  avatarUrl String?
+  coverUrl  String?
+
+  instagram String?
+  whatsapp  String?
+  linkedin  String?
+  tiktok    String?
+  website   String?
+  github    String?
+
+  cards     Card[]
+}
+
+
+model Card {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String?
+  url         String?
+  nfcId       String   @unique  // رقم الكرت الـ NFC
+  isActive    Boolean  @default(true)
+
+  ownerId     Int
+  owner       User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+enum Role {
+  user
+  admin
+}

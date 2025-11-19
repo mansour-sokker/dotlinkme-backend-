@@ -1,0 +1,8 @@
+-- AlterTable
+ALTER TABLE `user` ADD COLUMN `avatarUrl` VARCHAR(191) NULL,
+    ADD COLUMN `coverUrl` VARCHAR(191) NULL,
+    ADD COLUMN `instagram` VARCHAR(191) NULL,
+    ADD COLUMN `linkedin` VARCHAR(191) NULL,
+    ADD COLUMN `tiktok` VARCHAR(191) NULL,
+    ADD COLUMN `website` VARCHAR(191) NULL,
+    ADD COLUMN `whatsapp` VARCHAR(191) NULL;
